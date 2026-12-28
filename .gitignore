@@ -26,7 +26,8 @@ go.work
 go.work.sum
 
 # env file
-.env
+.env*
+!.env.example
 
 # Editor/IDE
 # .idea/
@@ -39,3 +40,6 @@ go.work.sum
 *.db
 
 # directories
+
+# trial files
+trial_*
