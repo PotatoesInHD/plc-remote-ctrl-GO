@@ -6,8 +6,9 @@
   https://www.twilio.com/docs/usage/webhooks/messaging-webhooks
 
 
-- [ ] if we want plc to be able to run maybe auto generate report will need to<br>
-  get a go channel going and a background routine.
+- [ ] if we want plc to be able to maybe auto generate report we will need to<br>
+  get a go channel going and a background routine so it can do things at same time<br>
+  as http server is listening for webhooks. 
 
 - [ ] get modbus or ethernet ip working with golang to comm with plc <br>
 https://github.com/simonvetter/modbus
