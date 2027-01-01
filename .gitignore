@@ -1,6 +1,6 @@
 # gitignore template from github
 # Binaries for programs and plugins
-plc_remote_ctrl
+plc-remote-ctrl-GO
 *.exe
 *.exe~
 *.dll
@@ -43,3 +43,5 @@ go.work.sum
 
 # trial files
 trial_*
+
+# misc

@@ -1,0 +1,31 @@
+# plc project to-do list
+- [x] send msg using go 
+- [x] get a little http server running to test webhook to detect text msg 
+  properly validate webhook<br>
+  https://www.twilio.com/docs/usage/api-security-reference-guide/webhook#validating-requests<br>
+  https://www.twilio.com/docs/usage/webhooks/messaging-webhooks
+
+
+- [ ] if we want plc to be able to run maybe auto generate report will need to<br>
+  get a go channel going and a background routine.
+
+- [ ] get modbus or ethernet ip working with golang to comm with plc <br>
+https://github.com/simonvetter/modbus
+
+- [ ] figure out go logging and creating rotating log files.
+
+- [ ] figure out a structure for reading and writing stuff in plc or requesting a graph.
+  - [ ] maybe make an allowed users list, maybe a command list of some sort<br>
+  
+- [ ] figure out how to upload file to aws s3 and get the url so url can be sent along to twilio.
+
+- [ ] figure out charting or something cool to send<br>
+https://github.com/go-echarts/go-echarts<br>
+https://github.com/gonum/plot/wiki/Example-plots
+
+
+### low priority
+- [ ] make it do something cool or useful?
+
+- [ ] add email functionality?
+- [ ] get working with docker? maybe also get it working on a pi
