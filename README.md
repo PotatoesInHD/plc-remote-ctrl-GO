@@ -5,7 +5,6 @@
   https://www.twilio.com/docs/usage/api-security-reference-guide/webhook#validating-requests<br>
   https://www.twilio.com/docs/usage/webhooks/messaging-webhooks
 
-
 - [ ] if we want plc to be able to maybe auto generate report we will need to<br>
   get a go channel going and a background routine so it can do things at same time<br>
   as http server is listening for webhooks. 
@@ -24,9 +23,12 @@ https://github.com/simonvetter/modbus
 https://github.com/go-echarts/go-echarts<br>
 https://github.com/gonum/plot/wiki/Example-plots
 
+- [ ] do up some unit tests
 
 ### low priority
 - [ ] make it do something cool or useful?
-
+- [ ] maybe some extra http security stuff for practice
 - [ ] add email functionality?
 - [ ] get working with docker? maybe also get it working on a pi
+- [ ] Handle duplicate webhooks
+    https://www.twilio.com/docs/usage/api-security-reference-guide/webhook#validating-requests
