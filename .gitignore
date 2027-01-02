@@ -42,6 +42,6 @@ go.work.sum
 # directories
 
 # trial files
-trial_*
+trial*
 
 # misc

@@ -1,13 +1,21 @@
 package api
 
 import (
+	"io"
+	"log"
+	"net/http"
+	"net/url"
+
 	"github.com/PotatoesInHD/plc-remote-ctrl-GO/internal/httpx"
 	twilioClient "github.com/twilio/twilio-go/client"
-	"io"
-	"net/http"
 )
 
 const maxBytes = 1 << 20
+
+type WebHookRequest struct {
+	Body string
+	From string
+}
 
 func (a *Config) HandlerWebHook(w http.ResponseWriter, r *http.Request) {
 	signature := r.Header.Get("X-Twilio-Signature")
@@ -25,4 +33,11 @@ func (a *Config) HandlerWebHook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.RespondWithTwiML(w, http.StatusOK, "")
+
+	values, err := url.ParseQuery(string(reqBodyBytes))
+	if err != nil {
+		log.Printf("%v", err)
+		return
+	}
+	a.WebHookCh <- WebHookRequest{From: values.Get("From"), Body: values.Get("Body")}
 }

@@ -14,12 +14,12 @@ type Config struct {
 	TwilioToNumber   string
 	TwilioFromNumber string
 	TwilioWebHookURL string
-	WebhookCh        chan string
+	WebHookCh        chan WebHookRequest
 }
 
-func ApiConfigSetup() Config {
+func ApiConfigSetup() *Config {
 	godotenv.Load()
-	return Config{
+	return &Config{
 		PlcIP:            os.Getenv("PLC_IP"),
 		ServerPort:       os.Getenv("SERVER_PORT"),
 		TwilioAPIKey:     os.Getenv("TWILIO_API_KEY"),

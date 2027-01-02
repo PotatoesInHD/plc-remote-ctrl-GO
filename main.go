@@ -3,10 +3,12 @@ package main
 import (
 	//"github.com/aws/aws-sdk-go-v2/config"
 	//"github.com/aws/aws-sdk-go-v2/service/s3"
+	"fmt"
 	"log"
 	"net/http"
 
 	"github.com/PotatoesInHD/plc-remote-ctrl-GO/internal/api"
+	"github.com/PotatoesInHD/plc-remote-ctrl-GO/internal/plc"
 )
 
 type Server struct {
@@ -15,12 +17,11 @@ type Server struct {
 }
 
 func main() {
-	// need to start a go routine here that starts up plc modbus stuff
-	// unless we dont need to constantly read plc. then can have handler
-	// call the plc funcs and read or write whatever it needs to then wait for next hook.
-
 	// setup config file
 	apiCfg := api.ApiConfigSetup()
+	// create channel and start plc communication
+	apiCfg.WebHookCh = make(chan api.WebHookRequest)
+	go plc.Run(apiCfg)
 
 	// multiplexer that routes http stuff to different handlers
 	mux := http.NewServeMux()
@@ -29,5 +30,6 @@ func main() {
 	// configure api handlers and patterns
 	mux.HandleFunc("POST /"+apiCfg.TwilioWebHookURL, apiCfg.HandlerWebHook)
 	// starts server
+	fmt.Println("Starting Server on Port", apiCfg.ServerPort)
 	log.Fatal(http.ListenAndServe(s.Addr, s.ServeMux))
 }
