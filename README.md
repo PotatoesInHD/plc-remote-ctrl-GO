@@ -1,5 +1,5 @@
-# plc project to-do list
-- [x] send msg using go 
+# plc rc project to-do list
+- [x] send twilio sms msg using go 
 - [x] get a little http server running to test webhook to detect text msg 
   properly validate webhook<br>
   https://www.twilio.com/docs/usage/api-security-reference-guide/webhook#validating-requests<br>
@@ -10,9 +10,12 @@
   as http server is listening for webhooks. 
 
 - [x] get modbus or ethernet ip working with golang to comm with plc <br>
-https://github.com/simonvetter/modbus
+  -read and write data to plc
+  https://github.com/simonvetter/modbus
 
 - [ ] figure out go logging and creating rotating log files.
+  https://github.com/natefinch/lumberjack<br>
+  https://pkg.go.dev/log/slog@go1.27.5
 
 - [ ] figure out a structure for reading and writing stuff in plc or requesting a graph.<br>
    will need to parse the body for whatever details we need
@@ -21,8 +24,8 @@ https://github.com/simonvetter/modbus
 - [ ] figure out how to upload file to aws s3 and get the url so url can be sent along to twilio.
 
 - [ ] figure out charting or something cool to send<br>
-https://github.com/go-echarts/go-echarts<br>
-https://github.com/gonum/plot/wiki/Example-plots
+    https://github.com/go-echarts/go-echarts<br>
+    https://github.com/gonum/plot/wiki/Example-plots
 
 - [ ] do up some unit tests
 
