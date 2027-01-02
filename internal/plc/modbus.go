@@ -47,7 +47,20 @@ func Run(a *api.Config) {
 	} else {
 		// use value
 		fmt.Printf("value: %v\n", reg16)        // as unsigned integer
-		fmt.Printf("value: %v\n", int16(reg16)) // as signed integer
+		fmt.Printf("value: %v\n", int16(reg16)) // as signed intege
+	}
+
+	// read text registers from plc
+	var textBytes []byte
+	textBytes, err = client.ReadBytes(0x9000, 6, modbus.RegType(0))
+	if err != nil {
+		fmt.Println("reading register:", err)
+	} else {
+		// flips bytes in place. little endian regType not working for some reason.
+		for i := 0; i+1 < len(textBytes); i += 2 {
+			textBytes[i], textBytes[i+1] = textBytes[i+1], textBytes[i]
+		}
+		fmt.Printf("value: %v\n", string(textBytes))
 	}
 
 	var regBool bool
