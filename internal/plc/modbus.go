@@ -2,20 +2,67 @@ package plc
 
 import (
 	"fmt"
-
 	"github.com/PotatoesInHD/plc-remote-ctrl-GO/internal/api"
+	"github.com/simonvetter/modbus"
+	"log"
+	"time"
 )
 
 func Run(a *api.Config) {
-	fmt.Println("Top of PLC Run")
-
-	for {
-		whRequest := api.WebHookRequest{}
-		select {
-		case whRequest = <-a.WebHookCh:
-			fmt.Println(whRequest)
-		default:
-			continue
-		}
+	var client *modbus.ModbusClient
+	// for a TCP endpoint
+	// (see examples/tls_client.go for TLS usage and options)
+	client, err := modbus.NewClient(&modbus.ClientConfiguration{
+		URL:     fmt.Sprintf("tcp://%s:502", a.PlcIP),
+		Timeout: 1 * time.Second,
+	})
+	if err != nil {
+		log.Fatal("failed to create modbus client")
 	}
+	// now that the client is created and configured, attempt to connect
+	err = client.Open()
+	if err != nil {
+		log.Fatal("failed to connect to plc")
+		// error out if we failed to connect/open the device
+		// note: multiple Open() attempts can be made on the same client until
+		// the connection succeeds (i.e. err == nil), calling the constructor again
+		// is unnecessary.
+		// likewise, a client can be opened and closed as many times as needed.
+	}
+	fmt.Println("Modbus PLC Connection Succeeded. PLC IP:", a.PlcIP)
+
+	//for {
+	whRequest := api.WebHookRequest{}
+	select {
+	case whRequest = <-a.WebHookCh:
+		fmt.Println(whRequest)
+	default:
+	}
+
+	// read a single 16-bit holding register
+	var reg16 uint16
+	reg16, err = client.ReadRegister(0x0000, modbus.HOLDING_REGISTER)
+	if err != nil {
+		fmt.Println("reading register:", err)
+	} else {
+		// use value
+		fmt.Printf("value: %v\n", reg16)        // as unsigned integer
+		fmt.Printf("value: %v\n", int16(reg16)) // as signed integer
+	}
+
+	var regBool bool
+	regBool, err = client.ReadCoil(0x2000)
+	if err != nil {
+		fmt.Println("reading coil:", err)
+	} else {
+		fmt.Printf("value: %v\n", regBool)
+	}
+
+	err = client.WriteCoil(0x2002, true)
+	if err != nil {
+		fmt.Println("writing coil:", err)
+	}
+
+	client.Close()
+	//	}
 }
